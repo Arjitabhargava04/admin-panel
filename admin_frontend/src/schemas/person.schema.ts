@@ -34,5 +34,22 @@ export const basePersonSchema = {
 
   phoneNumber: z
     .string()
-    .min(10, "Phone number must be at least 10 digits"),
-};
+  
+
+    // Allow only digits
+    .regex(/^[0-9]+$/, "Contact number must contain digits only")
+
+    // Minimum 10 digits
+    .min(10, "Contact number must be at least 10 digits")
+
+    // Maximum 15 digits (E.164 standard)
+    .max(15, "Contact number cannot exceed 15 digits")
+
+    // Extra professional validation
+    .refine((value) => !/^0+$/.test(value), {
+      message: "Invalid contact number",
+    }),
+
+
+
+  };

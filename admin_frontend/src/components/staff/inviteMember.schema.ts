@@ -26,12 +26,25 @@ export const inviteMemberSchema = z.object({
     .min(1, "Last name is required")
     .min(3, "Last name must be at least 3 characters"),
 
-  email: z.string().email("Invalid email must include @ and a valid domain (.com, .in, etc.)"),
-
+  email: z
+    .string()
+    .email("Invalid email must include @ and a valid domain (.com, .in, etc.)"),
   phoneNumber: z
     .string()
-    .min(1,"Phone number is required")
-    .min(10, "Phone number must be at least 10 digits"),
+
+    // Allow only digits
+    .regex(/^[0-9]+$/, "Contact number must contain digits only")
+
+    // Minimum 10 digits
+    .min(10, "Contact number must be at least 10 digits")
+
+    // Maximum 15 digits (E.164 standard)
+    .max(15, "Contact number cannot exceed 15 digits")
+
+    // Extra professional validation
+    .refine((value) => !/^0+$/.test(value), {
+      message: "Invalid contact number",
+    }),
 
   specialization: z.string().optional(),
 
@@ -40,7 +53,4 @@ export const inviteMemberSchema = z.object({
   addresses: z.array(addressSchema).min(1),
 });
 
-
-export type InviteMemberFormValues = z.infer<
-  typeof inviteMemberSchema
->;
+export type InviteMemberFormValues = z.infer<typeof inviteMemberSchema>;
