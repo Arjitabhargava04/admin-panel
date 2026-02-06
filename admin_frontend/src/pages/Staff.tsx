@@ -4,6 +4,7 @@ import ViewMemberSheet from "../components/staff/ViewMemberSheet";
 import ActionMenu from "../components/common/ActionMenu";
 import type { Member, MemberStatus } from "../types/member";
 import DefaultSkeleton from "../components/common/DefaultSkeleton";
+import { maskEmail } from "../components/common/Maskemail";
 
 /* ---------- TYPES ---------- */
 
@@ -179,7 +180,7 @@ export default function Team() {
                 >
                   <td style={cell}>{m.firstName}</td>
                   <td style={cell}>{m.lastName}</td>
-                  <td style={{ ...cell, color: "#2563eb" }}>{m.email}</td>
+                  <td style={{ ...cell }}>{maskEmail(m.email)}</td>
                   <td style={cell}>
                     {m.specialization ??
                       m.professionalInfo?.specialization ??

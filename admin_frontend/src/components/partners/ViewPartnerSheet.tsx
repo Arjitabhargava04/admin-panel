@@ -13,6 +13,8 @@ import {
   CardTitle,
   CardContent,
 } from "../ui/card";
+import { maskEmail } from "../common/Maskemail";
+import { maskPhone } from "../common/Maskphone";
 
 interface ViewPartnerSheetProps {
   open: boolean;
@@ -67,7 +69,7 @@ export default function ViewPartnerSheet({
             </CardHeader>
             <CardContent className="space-y-4">
               <Field label="Partner name" value={partner.name} />
-              <Field label="Email" value={partner.email} />
+              <Field label="Email" value={maskEmail(partner.email)} />
             </CardContent>
           </Card>
 
@@ -78,7 +80,7 @@ export default function ViewPartnerSheet({
               <CardTitle className="text-sm">Contact Information</CardTitle>
             </CardHeader>
             <CardContent>
-              <Field label="Phone number" value={partner.phoneNumber} />
+              <Field label="Phone number" value={maskPhone(partner.phoneNumber)} />
             </CardContent>
           </Card>
 

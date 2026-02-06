@@ -4,6 +4,8 @@ import ViewPartnerSheet from "../components/partners/ViewPartnerSheet";
 import type { Partner, PartnerStatus } from "../types/partner";
 import PartnerActionMenu from "../components/partners/PartnerActionMenu";
 import DefaultSkeleton from "../components/common/DefaultSkeleton";
+import { maskEmail } from "../components/common/Maskemail";
+import { maskPhone } from "../components/common/Maskphone";
 
 export default function Partners() {
   const [openSheet, setOpenSheet] = useState(false);
@@ -126,8 +128,8 @@ export default function Partners() {
                 return (
                   <tr key={p.id} className="border-t">
                     <td className="px-4 py-3">{p.name}</td>
-                    <td className="px-4 py-3 text-blue-600">{p.email}</td>
-                    <td className="px-4 py-3">{p.phoneNumber || "-"}</td>
+                    <td className="px-4 py-3">{maskEmail(p.email)}</td>
+                    <td className="px-4 py-3">{maskPhone(p.phoneNumber) || "-"}</td>
                     <td className="px-4 py-3">
                       {addr ? `${addr.city}, ${addr.state}` : "-"}
                     </td>

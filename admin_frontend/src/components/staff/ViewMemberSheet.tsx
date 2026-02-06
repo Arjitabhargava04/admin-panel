@@ -8,6 +8,8 @@ import {
   MapPin,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { maskEmail } from "../common/Maskemail";
+import { maskPhone } from "../common/Maskphone";
 
 /* ---------- TYPES ---------- */
 interface ViewMemberSheetProps {
@@ -25,6 +27,8 @@ function Field({ label, value }: { label: string; value?: string }) {
     </div>
   );
 }
+
+
 
 export default function ViewMemberSheet({
   open,
@@ -65,7 +69,7 @@ export default function ViewMemberSheet({
                 <Field label="First name" value={member.firstName} />
                 <Field label="Middle name" value={member.middleName} />
                 <Field label="Last name" value={member.lastName} />
-                <Field label="Email" value={member.email} />
+                <Field label="Email" value={maskEmail(member.email)} />
               </div>
             </CardContent>
           </Card>
@@ -77,7 +81,7 @@ export default function ViewMemberSheet({
               <CardTitle className="text-sm">Contact Information</CardTitle>
             </CardHeader>
             <CardContent>
-              <Field label="Phone number" value={member.phoneNumber} />
+              <Field label="Phone number" value={maskPhone(member.phoneNumber)} />
             </CardContent>
           </Card>
 
