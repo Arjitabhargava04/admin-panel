@@ -263,7 +263,7 @@ export default function InviteMemberForm({
           <Button
             type="submit"
             // style={{ background: "var(--brand-button)" }}
-            className="hover:opacity-70 transition-opacity duration-200 bg-brand-button"
+            className="hover:bg-brand-button/80 transition-opacity duration-200 bg-brand-button"
           >
             Invite Practice
           </Button>
