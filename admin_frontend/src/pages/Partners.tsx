@@ -3,7 +3,7 @@ import PartnerFormSheet from "../components/partners/PartnerFormSheet";
 import ViewPartnerSheet from "../components/partners/ViewPartnerSheet";
 import type { Partner, PartnerStatus } from "../types/partner";
 import PartnerActionMenu from "../components/partners/PartnerActionMenu";
-import DefaultSkeleton from "../components/Skeleton/DefaultSkeleton";
+import DefaultSkeleton from "../components/common/DefaultSkeleton";
 
 export default function Partners() {
   const [openSheet, setOpenSheet] = useState(false);

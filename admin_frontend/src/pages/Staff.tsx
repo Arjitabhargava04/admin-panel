@@ -3,7 +3,7 @@ import UserFormSheet from "../components/staff/UserFormSheet";
 import ViewMemberSheet from "../components/staff/ViewMemberSheet";
 import ActionMenu from "../components/common/ActionMenu";
 import type { Member, MemberStatus } from "../types/member";
-import DefaultSkeleton from "../components/Skeleton/DefaultSkeleton";
+import DefaultSkeleton from "../components/common/DefaultSkeleton";
 
 /* ---------- TYPES ---------- */
 
