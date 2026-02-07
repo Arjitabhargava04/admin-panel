@@ -44,9 +44,10 @@ export class UsersService {
           state: addr.state || null,
           country: addr.country || null,
           address_type: addr.addressType || null,
-          zipCode: addr.zipCode || addr.zip || null,
-          entity_type: "practice",
+          zipCode: addr.zipCode || null,
+          entity_type: "user",
           user_id: savedUser.id,
+          countryCode: addr.countryCode || null,
         }),
       );
       await this.addressRepository.save(addresses);
@@ -91,8 +92,9 @@ export class UsersService {
         country: createPartnerDto.country || null,
         address_type: null,
         zipCode: null,
-        entity_type: "partner",
+        entity_type: "user",
         user_id: savedUser.id,
+        countryCode: createPartnerDto.countryCode || null,
       });
       await this.addressRepository.save(address);
     }

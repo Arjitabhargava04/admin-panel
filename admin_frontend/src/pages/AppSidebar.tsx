@@ -80,9 +80,8 @@ export default function AppSidebar() {
                   }
                 >
                   <Stethoscope
-                    className={`h-4 w-4 ${
-                      isActive ? "text-white" : "text-gray-700"
-                    }`}
+                    className={`h-4 w-4 ${isActive ? "text-white" : "text-gray-700"
+                      }`}
                   />
                   <span>Practices</span>
                 </SidebarMenuButton>
@@ -103,11 +102,32 @@ export default function AppSidebar() {
                   }
                 >
                   <Handshake
-                    className={`h-4 w-4 ${
-                      isActive ? "text-white" : "text-gray-700"
-                    }`}
+                    className={`h-4 w-4 ${isActive ? "text-white" : "text-gray-700"
+                      }`}
                   />
                   <span>Partners</span>
+                </SidebarMenuButton>
+              )}
+            </NavLink>
+          </SidebarMenuItem>
+
+          {/* ===== PENDING REGISTRATIONS ===== */}
+          <SidebarMenuItem>
+            <NavLink to="/pending-registrations">
+              {({ isActive }) => (
+                <SidebarMenuButton
+                  tooltip="Pending Registrations"
+                  className={
+                    isActive
+                      ? "bg-black text-white hover:bg-black"
+                      : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                  }
+                >
+                  <Stethoscope // Reusing icon or should import another? Stethoscope is fine or Clipboardcheck
+                    className={`h-4 w-4 ${isActive ? "text-white" : "text-gray-700"
+                      }`}
+                  />
+                  <span>Pending</span>
                 </SidebarMenuButton>
               )}
             </NavLink>

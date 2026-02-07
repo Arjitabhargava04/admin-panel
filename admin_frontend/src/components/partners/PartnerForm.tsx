@@ -48,19 +48,20 @@ export default function PartnerForm({ onSuccess }: Props) {
       city: "",
       street: "",
       house_no: "",
+      countryCode: "",
     },
   });
 
   /* ---------- WATCH DEPENDENCIES ---------- */
- const selectedCountry = useWatch({
-  control: form.control,
-  name: "country",
-});
+  const selectedCountry = useWatch({
+    control: form.control,
+    name: "country",
+  });
 
-const selectedState = useWatch({
-  control: form.control,
-  name: "state",
-});
+  const selectedState = useWatch({
+    control: form.control,
+    name: "state",
+  });
 
 
   /* ---------- DEPENDENT DATA ---------- */
@@ -179,12 +180,16 @@ const selectedState = useWatch({
                   value={field.value}
                   onChange={(val) => {
                     field.onChange(val);
+                    const countryObj = countries.find((c) => c.name === val);
+                    if (countryObj) {
+                      form.setValue("countryCode", countryObj.code);
+                    }
                     form.setValue("state", "");
                     form.setValue("city", "");
                   }}
                   options={countries.map((c) => ({
-                    label: c,
-                    value: c,
+                    label: c.name,
+                    value: c.name,
                   }))}
                 />
                 <FormMessage />

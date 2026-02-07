@@ -5,6 +5,7 @@ import { Button } from "../ui/button";
 import SearchSelect from "./SearchSelect";
 import { useStates } from "../../hooks/useStates";
 import { useCities } from "../../hooks/useCities";
+import type { Country } from "../../hooks/useCountries";
 
 import type { InviteMemberFormValues } from "../staff/inviteMember.schema";
 
@@ -13,7 +14,7 @@ import type { InviteMemberFormValues } from "../staff/inviteMember.schema";
 interface AddressFieldsProps {
   form: UseFormReturn<InviteMemberFormValues>;
   index: number;
-  countries: string[];
+  countries: Country[];
   remove: (index: number) => void;
   canRemove: boolean;
 }
@@ -53,12 +54,20 @@ export default function AddressFields({
               value={field.value}
               onChange={(v: string) => {
                 field.onChange(v);
+
+                // Find and set country code
+                const countryObj = countries.find(c => c.name === v);
+                if (countryObj) {
+                  // @ts-ignore
+                  form.setValue(`addresses.${index}.countryCode`, countryObj.code);
+                }
+
                 form.setValue(`addresses.${index}.state`, "");
                 form.setValue(`addresses.${index}.city`, "");
               }}
               options={countries.map((c) => ({
-                label: c,
-                value: c,
+                label: c.name,
+                value: c.name,
               }))}
             />
           )}
@@ -109,7 +118,7 @@ export default function AddressFields({
       <div className="grid grid-cols-2 gap-4">
         <Input
           placeholder="ZIP"
-          {...form.register(`addresses.${index}.zip`)}
+          {...form.register(`addresses.${index}.zipCode`)}
           className={inputClass}
         />
 

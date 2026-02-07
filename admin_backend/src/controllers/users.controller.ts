@@ -19,9 +19,6 @@ import { UpdateUserDto } from "../dtos/users/update-user.dto";
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  /* =========================
-     COMMON RESPONSE BUILDER
-  ========================== */
   private buildResponse(status: number, message: string, data: any) {
     return {
       status,
@@ -30,10 +27,6 @@ export class UsersController {
       data,
     };
   }
-
-  /* =========================
-        PRACTICE ENDPOINTS
-  ========================== */
 
   @Post("members")
   @HttpCode(HttpStatus.CREATED)
@@ -156,10 +149,6 @@ export class UsersController {
       null,
     );
   }
-
-  /* =========================
-        RESPONSE TRANSFORMS
-  ========================== */
 
   private transformUserResponse(user: any) {
     return {

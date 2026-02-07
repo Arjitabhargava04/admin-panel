@@ -43,5 +43,9 @@ export class CreatePartnerDto {
   @IsOptional()
   @IsString()
   house_no?: string;
+
+  @IsOptional()
+  @IsString()
+  countryCode?: string;
 }
 

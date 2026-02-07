@@ -4,10 +4,13 @@ import { TypeOrmModule } from "@nestjs/typeorm";
 
 import { UsersController } from "./controllers/users.controller";
 import { AuthController } from "./controllers/auth.controller";
+import { PendingRegistrationsController } from "./controllers/pending-registrations.controller";
 import { UsersService } from "./services/users.service";
 import { AuthService } from "./services/auth.service";
+import { PendingRegistrationsService } from "./services/pending-registrations.service";
 import { User } from "./entities/user.entity";
 import { Address } from "./entities/address.entity";
+import { PendingRegistration } from "./entities/pending-registration.entity";
 
 @Module({
   imports: [
@@ -45,9 +48,9 @@ import { Address } from "./entities/address.entity";
         },
       }),
     }),
-    TypeOrmModule.forFeature([User, Address]),
+    TypeOrmModule.forFeature([User, Address, PendingRegistration]),
   ],
-  controllers: [UsersController, AuthController],
-  providers: [UsersService, AuthService],
+  controllers: [UsersController, AuthController, PendingRegistrationsController],
+  providers: [UsersService, AuthService, PendingRegistrationsService],
 })
 export class AppModule { }

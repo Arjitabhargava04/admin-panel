@@ -6,6 +6,7 @@ import AppSidebar from "./pages/AppSidebar";
 import Dashboard from "./pages/Dashboard";
 import Practices from "./pages/Practices";
 import Partners from "./pages/Partners";
+import PendingRegistrations from "./pages/PendingRegistrations";
 import Login from "./pages/Login";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -34,6 +35,7 @@ export default function App() {
                           <Route path="dashboard" element={<Dashboard />} />
                           <Route path="practices" element={<Practices />} />
                           <Route path="partners" element={<Partners />} />
+                          <Route path="pending-registrations" element={<PendingRegistrations />} />
 
                           {/* fallback */}
                           <Route

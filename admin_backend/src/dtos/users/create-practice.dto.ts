@@ -33,10 +33,6 @@ class AddressDto {
 
   @IsOptional()
   @IsString()
-  zip?: string;
-
-  @IsOptional()
-  @IsString()
   zipCode?: string;
 
   @IsOptional()
@@ -46,6 +42,10 @@ class AddressDto {
   @IsOptional()
   @IsString()
   house_no?: string;
+
+  @IsOptional()
+  @IsString()
+  countryCode?: string;
 }
 
 export class CreatePracticeDto {

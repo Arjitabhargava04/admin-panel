@@ -20,6 +20,7 @@ export const partnerSchema = z.object({
   city: z.string().min(1, "City is required"),
   street: z.string().optional(),
   house_no: z.string().optional(),
+  countryCode: z.string().optional(),
 });
 
 export type PartnerFormValues = z.infer<typeof partnerSchema>;

@@ -6,10 +6,10 @@ export const addressSchema = z.object({
   country: z.string().min(1, "Country is required"),
   state: z.string().min(1, "State is required"),
   city: z.string().min(1, "City is required"),
-  zip: z.string().optional(),
   zipCode: z.string().optional(),
   street: z.string().optional(),
   house_no: z.string().optional(),
+  countryCode: z.string().optional(),
 });
 
 /* ---------- MAIN FORM ---------- */
@@ -28,10 +28,12 @@ export const inviteMemberSchema = z.object({
 
   email: z.string().email("Invalid email must include @ and a valid domain (.com, .in, etc.)"),
 
+  countryCode: z.string().min(1, "Country code is required"),
   phoneNumber: z
     .string()
-    .min(1,"Phone number is required")
-    .min(10, "Phone number must be at least 10 digits"),
+    .min(10, "Phone number must be at least 10 digits")
+    .max(14, "Phone number must be less than 15 digits")
+    .regex(/^\d+$/, "Phone number must contain only digits"),
 
   specialization: z.string().optional(),
 

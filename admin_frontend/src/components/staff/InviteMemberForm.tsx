@@ -13,8 +13,10 @@ import {
 
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
+import SearchSelect from "../common/SearchSelect";
 
 import { useCountries } from "../../hooks/useCountries";
+import { useCountryCodes } from "../../hooks/useCountryCodes";
 
 import {
   inviteMemberSchema,
@@ -39,6 +41,7 @@ export default function InviteMemberForm({
       middleName: "",
       lastName: "",
       email: "",
+      countryCode: "",
       phoneNumber: "",
       specialization: "",
       practitionerType: "",
@@ -48,7 +51,6 @@ export default function InviteMemberForm({
           country: "",
           state: "",
           city: "",
-          zip: "",
           zipCode: "",
           street: "",
           house_no: "",
@@ -63,6 +65,7 @@ export default function InviteMemberForm({
   });
 
   const countries = useCountries();
+  const countryCodes = useCountryCodes();
 
   const onSubmit = async (data: InviteMemberFormValues) => {
     const payload = {
@@ -70,7 +73,7 @@ export default function InviteMemberForm({
       middleName: data.middleName || null,
       lastName: data.lastName,
       email: data.email,
-      phoneNumber: data.phoneNumber,
+      phoneNumber: `${data.countryCode}${data.phoneNumber}`,
       specialization: data.specialization || null,
       practitionerType: data.practitionerType || null,
       status: "Active",
@@ -79,10 +82,10 @@ export default function InviteMemberForm({
         country: addr.country,
         state: addr.state,
         city: addr.city,
-        zip: addr.zip,
-        zipCode: addr.zipCode || addr.zip,
+        zipCode: addr.zipCode,
         street: addr.street,
         house_no: addr.house_no,
+        countryCode: addr.countryCode,
       })),
     };
 
@@ -166,21 +169,48 @@ export default function InviteMemberForm({
             )}
           />
 
-          <FormField
-            control={form.control}
-            name="phoneNumber"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>
-                  <RequiredLabel>Phone number</RequiredLabel>
-                </FormLabel>
-                <FormControl>
-                  <Input {...field} className={inputClass} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+          <div className="col-span-1 flex gap-4">
+            <div className="w-[120px]">
+              <FormField
+                control={form.control}
+                name="countryCode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      <RequiredLabel>Code</RequiredLabel>
+                    </FormLabel>
+                    <FormControl>
+                      <SearchSelect
+                        value={field.value}
+                        onChange={field.onChange}
+                        options={countryCodes}
+                        placeholder="+1"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="flex-1">
+              <FormField
+                control={form.control}
+                name="phoneNumber"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      <RequiredLabel>Phone number</RequiredLabel>
+                    </FormLabel>
+                    <FormControl>
+                      <Input {...field} className={inputClass} maxLength={14} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          </div>
         </div>
 
         {/* ---------- PROFESSIONAL INFO ---------- */}
@@ -248,7 +278,6 @@ export default function InviteMemberForm({
               country: "",
               state: "",
               city: "",
-              zip: "",
               zipCode: "",
               street: "",
               house_no: "",

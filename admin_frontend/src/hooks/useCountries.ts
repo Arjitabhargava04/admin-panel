@@ -7,20 +7,29 @@ interface RestCountry {
   name: {
     common: string;
   };
+  cca2: string;
 }
 
-export function useCountries(): string[] {
-  const [countries, setCountries] = useState<string[]>([]);
+export interface Country {
+  name: string;
+  code: string;
+}
+
+export function useCountries(): Country[] {
+  const [countries, setCountries] = useState<Country[]>([]);
 
   useEffect(() => {
     axios
       .get<RestCountry[]>(
-        "https://restcountries.com/v3.1/all?fields=name"
+        "https://restcountries.com/v3.1/all?fields=name,cca2"
       )
       .then((res) => {
         const list = res.data
-          .map((c) => c.name.common)
-          .sort((a, b) => a.localeCompare(b));
+          .map((c) => ({
+            name: c.name.common,
+            code: c.cca2,
+          }))
+          .sort((a, b) => a.name.localeCompare(b.name));
 
         setCountries(list);
       })
