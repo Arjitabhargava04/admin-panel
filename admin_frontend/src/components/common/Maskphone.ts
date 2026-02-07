@@ -1,9 +1,12 @@
+import { ENABLE_DATA_MASKING } from "../../config/env";
+
 export function maskPhone(phone?: string): string {
   if (!phone) return "-";
 
-  // remove spaces, dashes etc. but keep digits
-  const digits = phone.replace(/\D/g, "");
+  
+  if (!ENABLE_DATA_MASKING) return phone;
 
+  const digits = phone.replace(/\D/g, "");
   if (digits.length <= 3) return phone;
 
   const first = digits[0];

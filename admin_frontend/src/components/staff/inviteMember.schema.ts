@@ -42,7 +42,4 @@ export const inviteMemberSchema = z.object({
   addresses: z.array(addressSchema).min(1),
 });
 
-
-export type InviteMemberFormValues = z.infer<
-  typeof inviteMemberSchema
->;
+export type InviteMemberFormValues = z.infer<typeof inviteMemberSchema>;
