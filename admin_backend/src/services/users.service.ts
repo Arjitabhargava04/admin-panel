@@ -26,7 +26,7 @@ export class UsersService {
       email: createPracticeDto.email,
       phoneNumber: createPracticeDto.phoneNumber,
       specialization: createPracticeDto.specialization || null,
-      practitionerType: createPracticeDto.practitionerType || "",
+      practitionerType: createPracticeDto.practitionerType || "Practice",
       status: createPracticeDto.status || UserStatus.ACTIVE,
       gender: "", // Not provided in practice form
       password: password,
@@ -45,7 +45,7 @@ export class UsersService {
           country: addr.country || null,
           address_type: addr.addressType || null,
           zipCode: addr.zipCode || null,
-          entity_type: "user",
+          entity_type: "practice",
           user_id: savedUser.id,
           countryCode: addr.countryCode || null,
         }),
@@ -70,7 +70,7 @@ export class UsersService {
       email: createPartnerDto.email,
       phoneNumber: createPartnerDto.phoneNumber,
       specialization: null, // Not provided in partner form
-      practitionerType: createPartnerDto.practitionerType || "",
+      practitionerType: createPartnerDto.practitionerType || "Lab",
       status: createPartnerDto.status || UserStatus.ACTIVE,
       gender: "", // Not provided in partner form
       password: password,
@@ -92,7 +92,7 @@ export class UsersService {
         country: createPartnerDto.country || null,
         address_type: null,
         zipCode: null,
-        entity_type: "user",
+        entity_type: "partner",
         user_id: savedUser.id,
         countryCode: createPartnerDto.countryCode || null,
       });
@@ -114,10 +114,8 @@ export class UsersService {
       relations: ["addresses"],
       order: { createdAt: "DESC" },
     });
-    // Filter users that have at least one address with entity_type = "practice"
-    return users.filter((user) =>
-      user.addresses?.some((addr) => addr.entity_type === "practice"),
-    );
+    // Filter users where practitionerType is "Practice" (case-sensitive as per UI value)
+    return users.filter((user) => user.practitionerType === "Practice");
   }
 
   async findAllPartners(): Promise<User[]> {
@@ -125,10 +123,8 @@ export class UsersService {
       relations: ["addresses"],
       order: { createdAt: "DESC" },
     });
-    // Filter users that have at least one address with entity_type = "partner"
-    return users.filter((user) =>
-      user.addresses?.some((addr) => addr.entity_type === "partner"),
-    );
+    // Filter users where practitionerType is "Lab" (case-sensitive as per UI value for Partners)
+    return users.filter((user) => user.practitionerType === "Lab");
   }
 
   async findOne(id: string): Promise<User> {
