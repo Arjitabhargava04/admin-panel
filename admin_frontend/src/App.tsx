@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { SidebarProvider, SidebarInset } from "./components/ui/sidebar";
+import { LanguageProvider } from "./language/LanguageContext";
 
 import Navbar from "./pages/Navbar";
 import AppSidebar from "./pages/AppSidebar";
@@ -12,46 +13,48 @@ import ProtectedRoute from "./ProtectedRoute";
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/login" element={<Login />} />
+    <LanguageProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
 
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
-        <Route
-          path="/*"
-          element={
-            <ProtectedRoute>
-              <SidebarProvider defaultOpen={false}>
-                <div className="h-screen w-screen flex flex-col overflow-hidden bg-background text-foreground">
-                  <Navbar />
+          <Route
+            path="/*"
+            element={
+              <ProtectedRoute>
+                <SidebarProvider defaultOpen={false}>
+                  <div className="h-screen w-screen flex flex-col overflow-hidden bg-background text-foreground">
+                    <Navbar />
 
-                  <div className="flex flex-1 min-h-0 w-full overflow-hidden">
-                    <AppSidebar />
+                    <div className="flex flex-1 min-h-0 w-full overflow-hidden">
+                      <AppSidebar />
 
-                    <SidebarInset className="w-full overflow-hidden">
-                      <main className="h-full w-full p-6 bg-muted/40 overflow-y-auto">
-                        <Routes>
-                          <Route path="dashboard" element={<Dashboard />} />
-                          <Route path="practices" element={<Practices />} />
-                          <Route path="partners" element={<Partners />} />
-                          <Route path="pending-registrations" element={<PendingRegistrations />} />
+                      <SidebarInset className="w-full overflow-hidden">
+                        <main className="h-full w-full p-6 bg-muted/40 overflow-y-auto">
+                          <Routes>
+                            <Route path="dashboard" element={<Dashboard />} />
+                            <Route path="practices" element={<Practices />} />
+                            <Route path="partners" element={<Partners />} />
+                            <Route path="pending-registrations" element={<PendingRegistrations />} />
 
-                          {/* fallback */}
-                          <Route
-                            path="*"
-                            element={<Navigate to="/dashboard" replace />}
-                          />
-                        </Routes>
-                      </main>
-                    </SidebarInset>
+                            {/* fallback */}
+                            <Route
+                              path="*"
+                              element={<Navigate to="/dashboard" replace />}
+                            />
+                          </Routes>
+                        </main>
+                      </SidebarInset>
+                    </div>
                   </div>
-                </div>
-              </SidebarProvider>
-            </ProtectedRoute>
-          }
-        />
-      </Routes>
-    </BrowserRouter>
+                </SidebarProvider>
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+    </LanguageProvider>
   );
 }

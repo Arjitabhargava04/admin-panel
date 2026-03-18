@@ -15,6 +15,7 @@ import {
 } from "../ui/card";
 import { maskEmail } from "../common/Maskemail";
 import { maskPhone } from "../common/Maskphone";
+import { useTranslation } from "../../language/LanguageContext";
 
 interface ViewPartnerSheetProps {
   open: boolean;
@@ -36,6 +37,8 @@ export default function ViewPartnerSheet({
   onOpenChange,
   partner,
 }: ViewPartnerSheetProps) {
+  const { t } = useTranslation();
+
   if (!partner) return null;
 
   const address = partner.addresses?.[0];
@@ -57,7 +60,7 @@ export default function ViewPartnerSheet({
       >
         {/* HEADER */}
         <div className="border-b px-6 py-4 bg-brand-header">
-          <h2 className="text-lg font-semibold">Partner Details</h2>
+          <h2 className="text-lg font-semibold">{t("viewPartner.title")}</h2>
         </div>
 
         <div className="h-[calc(100vh-80px)] overflow-y-auto px-6 py-6 space-y-6">
@@ -65,11 +68,11 @@ export default function ViewPartnerSheet({
           <Card className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
             <CardHeader className="flex flex-row items-center gap-2 px-0">
               <User className="w-4 h-4 text-brand-500" />
-              <CardTitle className="text-sm">Basic Information</CardTitle>
+              <CardTitle className="text-sm">{t("viewPartner.basicInfo")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Field label="Partner name" value={partner.name} />
-              <Field label="Email" value={maskEmail(partner.email)} />
+              <Field label={t("viewPartner.partnerName")} value={partner.name} />
+              <Field label={t("viewPartner.email")} value={maskEmail(partner.email)} />
             </CardContent>
           </Card>
 
@@ -77,10 +80,10 @@ export default function ViewPartnerSheet({
           <Card className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
             <CardHeader className="flex flex-row items-center gap-2 px-0">
               <Phone className="w-4 h-4 text-brand-500" />
-              <CardTitle className="text-sm">Contact Information</CardTitle>
+              <CardTitle className="text-sm">{t("viewPartner.contactInfo")}</CardTitle>
             </CardHeader>
             <CardContent>
-              <Field label="Phone number" value={maskPhone(partner.phoneNumber)} />
+              <Field label={t("viewPartner.phoneNumber")} value={maskPhone(partner.phoneNumber)} />
             </CardContent>
           </Card>
 
@@ -88,11 +91,11 @@ export default function ViewPartnerSheet({
           <Card className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
             <CardHeader className="flex flex-row items-center gap-2 px-0">
               <Briefcase className="w-4 h-4 text-brand-500" />
-              <CardTitle className="text-sm">Professional Information</CardTitle>
+              <CardTitle className="text-sm">{t("viewPartner.professionalInfo")}</CardTitle>
             </CardHeader>
             <CardContent>
               <Field
-                label="Producer Type"
+                label={t("viewPartner.producerType")}
                 value={partner.practitionerType}
               />
             </CardContent>
@@ -102,10 +105,10 @@ export default function ViewPartnerSheet({
           <Card className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
             <CardHeader className="flex flex-row items-center gap-2 px-0">
               <ShieldCheck className="w-4 h-4 text-brand-500" />
-              <CardTitle className="text-sm">Status</CardTitle>
+              <CardTitle className="text-sm">{t("viewPartner.status")}</CardTitle>
             </CardHeader>
             <CardContent>
-              <Field label="Current status" value={partner.status} />
+              <Field label={t("viewPartner.currentStatus")} value={partner.status} />
             </CardContent>
           </Card>
 
@@ -113,26 +116,26 @@ export default function ViewPartnerSheet({
           <Card className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
             <CardHeader className="flex flex-row items-center gap-2 px-0">
               <MapPin className="w-4 h-4 text-brand-500" />
-              <CardTitle className="text-sm">Address Information</CardTitle>
+              <CardTitle className="text-sm">{t("viewPartner.addressInfo")}</CardTitle>
             </CardHeader>
             <CardContent>
               {address ? (
                 <div className="details-address-box">
-                  <Field label="Country" value={address.country} />
+                  <Field label={t("viewPartner.country")} value={address.country} />
 
                   <div className="grid grid-cols-2 gap-6">
-                    <Field label="State" value={address.state} />
-                    <Field label="City" value={address.city} />
+                    <Field label={t("viewPartner.state")} value={address.state} />
+                    <Field label={t("viewPartner.city")} value={address.city} />
                   </div>
 
                   <div className="grid grid-cols-2 gap-6">
-                    <Field label="Street" value={address.street} />
-                    <Field label="House No" value={address.houseNo} />
+                    <Field label={t("viewPartner.street")} value={address.street} />
+                    <Field label={t("viewPartner.houseNo")} value={address.houseNo} />
                   </div>
                 </div>
               ) : (
                 <span className="text-sm text-muted-foreground">
-                  No address information available
+                  {t("viewPartner.noAddress")}
                 </span>
               )}
             </CardContent>

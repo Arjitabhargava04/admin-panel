@@ -13,10 +13,10 @@ export enum UserStatus {
   INACTIVE = "Inactive",
 }
 
-@Entity("users")
+@Entity("users") // user table name h
 export class User {
   // ✅ Let TypeORM generate UUID
-  @PrimaryGeneratedColumn("uuid")
+  @PrimaryGeneratedColumn("uuid") // primary key h aur uuid generate karega automatically
   id: string;
 
   @Column({ type: "varchar", length: 255 })
@@ -56,6 +56,7 @@ export class User {
   @UpdateDateColumn()
   updatedAt: Date;
 
+  // entity boh hoti h jo table create kar rhe h database m , stucture yahi se handle kiya jata h 
   @Column({ type: "varchar", length: 255 })
   password: string;
 

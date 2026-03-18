@@ -1,0 +1,199 @@
+{
+    "navbar": {
+        "title": "管理デモ",
+        "logout": "ログアウト"
+    },
+    "sidebar": {
+        "dashboard": "ダッシュボード",
+        "practices": "クリニック",
+        "partners": "パートナー",
+        "pending": "保留中",
+        "tooltipDashboard": "ダッシュボード",
+        "tooltipPractice": "クリニック",
+        "tooltipPartner": "パートナー",
+        "tooltipPending": "保留中の登録"
+    },
+    "dashboard": {
+        "title": "ダッシュボード",
+        "noData": "まだデータがありません。"
+    },
+    "login": {
+        "adminLogin": "管理者ログイン",
+        "forgotPassword": "パスワードを忘れた",
+        "resetPassword": "パスワードリセット",
+        "enterCredentials": "資格情報を入力してください",
+        "enterEmail": "メールアドレスを入力",
+        "emailPlaceholder": "メール",
+        "passwordPlaceholder": "パスワード",
+        "newPasswordPlaceholder": "新しいパスワード",
+        "confirmPasswordPlaceholder": "新しいパスワードの確認",
+        "loginButton": "ログイン",
+        "forgotPasswordLink": "パスワードをお忘れですか？",
+        "sendReset": "リセット送信",
+        "backToLogin": "ログインに戻る",
+        "resetPasswordButton": "パスワードリセット",
+        "passwordsDoNotMatch": "パスワードが一致しません",
+        "loginFailed": "ログイン失敗",
+        "passwordMinLength": "パスワードは6文字以上必要です",
+        "resetSuccess": "パスワードのリセットに成功しました。ログインしてください。",
+        "resetEmailSent": "メールが存在する場合、リセット手順が送信されました。"
+    },
+    "partners": {
+        "title": "パートナー",
+        "addPartner": "パートナー追加",
+        "tableHeaders": {
+            "name": "名前",
+            "email": "メール",
+            "phone": "電話",
+            "location": "所在地",
+            "status": "ステータス",
+            "action": "操作"
+        }
+    },
+    "pendingRegistrations": {
+        "title": "保留中の登録",
+        "noRegistrations": "保留中の登録はありません",
+        "confirmApprove": "この登録を承認してもよろしいですか？クリニックとして追加されます。",
+        "confirmReject": "この登録を拒否してもよろしいですか？完全に削除されます。",
+        "failedApprove": "承認に失敗しました",
+        "errorApproving": "承認エラー",
+        "failedReject": "拒否に失敗しました",
+        "errorRejecting": "拒否エラー",
+        "tableHeaders": {
+            "firstName": "名",
+            "lastName": "姓",
+            "email": "メール",
+            "phone": "電話",
+            "type": "種類",
+            "submitted": "提出日",
+            "action": "操作"
+        }
+    },
+    "staff": {
+        "title": "クリニック",
+        "invitePractice": "クリニックを招待",
+        "noMembers": "メンバーが見つかりません",
+        "tableHeaders": {
+            "firstName": "名",
+            "lastName": "姓",
+            "email": "メール",
+            "speciality": "専門分野",
+            "role": "役割",
+            "location": "所在地",
+            "status": "ステータス",
+            "action": "操作"
+        },
+        "active": "有効",
+        "inactive": "無効"
+    },
+    "actionMenu": {
+        "deactivate": "無効化",
+        "activate": "有効化",
+        "viewDetails": "詳細を表示"
+    },
+    "pendingActionMenu": {
+        "openMenu": "メニューを開く",
+        "accept": "承認",
+        "reject": "拒否"
+    },
+    "partnerForm": {
+        "personalInfo": "個人情報",
+        "partnerName": "パートナー名",
+        "email": "メール",
+        "phoneNumber": "電話番号",
+        "providerType": "プロバイダー種類",
+        "select": "選択",
+        "lab": "ラボ",
+        "addresses": "住所",
+        "country": "国",
+        "state": "都道府県",
+        "city": "市区町村",
+        "street": "番地",
+        "houseNo": "建物番号",
+        "addPartner": "パートナーを追加"
+    },
+    "partnerFormSheet": {
+        "title": "パートナー追加",
+        "subtitle": "フォームに入力して新しいパートナーを追加してください"
+    },
+    "viewPartner": {
+        "title": "パートナー詳細",
+        "basicInfo": "基本情報",
+        "contactInfo": "連絡先情報",
+        "professionalInfo": "専門情報",
+        "producerType": "プロデューサー種類",
+        "status": "ステータス",
+        "currentStatus": "現在のステータス",
+        "addressInfo": "住所情報",
+        "noAddress": "住所情報がありません",
+        "partnerName": "パートナー名",
+        "email": "メール",
+        "phoneNumber": "電話番号",
+        "country": "国",
+        "state": "都道府県",
+        "city": "市区町村",
+        "street": "番地",
+        "houseNo": "建物番号"
+    },
+    "userFormSheet": {
+        "title": "クリニック",
+        "subtitle": "フォームに入力して新しいクリニックを招待してください"
+    },
+    "inviteMemberForm": {
+        "personalInfo": "個人情報",
+        "firstName": "名",
+        "middleName": "ミドルネーム",
+        "lastName": "姓",
+        "email": "メール",
+        "code": "コード",
+        "phoneNumber": "電話番号",
+        "professionalInfo": "専門情報",
+        "specialization": "専門分野",
+        "providerType": "プロバイダー種類",
+        "select": "選択",
+        "generalDentist": "一般歯科医",
+        "orthodontist": "矯正歯科医",
+        "endodontics": "歯内療法",
+        "periodontist": "歯周病専門医",
+        "dentalAnesthesiology": "歯科麻酔学",
+        "dentistry": "歯科",
+        "practice": "クリニック",
+        "addresses": "住所",
+        "addAnotherAddress": "+ 別の住所を追加",
+        "invitePractice": "クリニックを招待"
+    },
+    "viewMember": {
+        "title": "クリニック詳細",
+        "personalInfo": "個人情報",
+        "firstName": "名",
+        "middleName": "ミドルネーム",
+        "lastName": "姓",
+        "email": "メール",
+        "contactInfo": "連絡先情報",
+        "phoneNumber": "電話番号",
+        "professionalInfo": "専門情報",
+        "specialization": "専門分野",
+        "role": "役割",
+        "status": "ステータス",
+        "currentStatus": "現在のステータス",
+        "addressInfo": "住所情報",
+        "addressType": "住所の種類",
+        "country": "国",
+        "state": "都道府県",
+        "city": "市区町村",
+        "zipPincode": "郵便番号",
+        "street": "番地",
+        "houseNo": "建物番号",
+        "noAddress": "住所情報がありません"
+    },
+    "addressFields": {
+        "addressType": "住所の種類",
+        "country": "国",
+        "state": "都道府県",
+        "city": "市区町村",
+        "zip": "郵便番号",
+        "street": "番地",
+        "houseNo": "建物番号",
+        "removeAddress": "住所を削除"
+    }
+}

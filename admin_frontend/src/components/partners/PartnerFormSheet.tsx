@@ -1,5 +1,6 @@
 import { Sheet, SheetContent } from "../ui/sheet";
 import PartnerForm from "./PartnerForm";
+import { useTranslation } from "../../language/LanguageContext";
 
 interface Props {
   open: boolean;
@@ -12,6 +13,8 @@ export default function PartnerFormSheet({
   onOpenChange,
   onSuccess,
 }: Props) {
+  const { t } = useTranslation();
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
@@ -28,9 +31,9 @@ export default function PartnerFormSheet({
         "
       >
         <div className="border-b px-6 py-4 bg-brand-header">
-          <h2 className="text-lg font-semibold">Add Partner</h2>
+          <h2 className="text-lg font-semibold">{t("partnerFormSheet.title")}</h2>
           <p className="text-sm text-muted-foreground">
-            Fill the form and add a new partner
+            {t("partnerFormSheet.subtitle")}
           </p>
         </div>
 

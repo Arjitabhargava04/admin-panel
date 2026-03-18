@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 import DefaultSkeleton from "../components/common/DefaultSkeleton";
 import PendingActionMenu from "../components/common/PendingActionMenu";
+import { useTranslation } from "../language/LanguageContext";
 
 interface Address {
-  addressType?: string;
-  country?: string;
-  state?: string;
-  city?: string;
-  zip?: string;
-  zipCode?: string;
-  street?: string;
-  houseNo?: string;
+    addressType?: string;
+    country?: string;
+    state?: string;
+    city?: string;
+    zip?: string;
+    zipCode?: string;
+    street?: string;
+    houseNo?: string;
 }
 
 interface PendingRegistration {
@@ -29,6 +30,7 @@ interface PendingRegistration {
 export default function PendingRegistrations() {
     const [registrations, setRegistrations] = useState<PendingRegistration[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
+    const { t } = useTranslation();
 
     const fetchRegistrations = async () => {
         setLoading(true);
@@ -52,7 +54,7 @@ export default function PendingRegistrations() {
     }, []);
 
     const handleApprove = async (id: string) => {
-        if (!confirm("Are you sure you want to approve this registration? It will be added as a Practice.")) return;
+        if (!confirm(t("pendingRegistrations.confirmApprove"))) return;
 
         // Optimistic update
         setRegistrations((prev) => prev.filter((r) => r.id !== id));
@@ -64,19 +66,19 @@ export default function PendingRegistrations() {
             const data = await res.json();
 
             if (!res.ok) {
-                alert(data.message || "Failed to approve");
+                alert(data.message || t("pendingRegistrations.failedApprove"));
                 fetchRegistrations(); // Rollback/Re-fetch
             }
         } catch (err) {
             console.error(err);
-            alert("Error approving");
+            alert(t("pendingRegistrations.errorApproving"));
             fetchRegistrations(); // Rollback/Re-fetch
         }
     };
 
 
     const handleReject = async (id: string) => {
-        if (!confirm("Are you sure you want to reject this registration? It will be permanently removed.")) return;
+        if (!confirm(t("pendingRegistrations.confirmReject"))) return;
 
         // Optimistic update
         setRegistrations((prev) => prev.filter((r) => r.id !== id));
@@ -86,20 +88,30 @@ export default function PendingRegistrations() {
                 method: "DELETE",
             });
             if (!res.ok) {
-                alert("Failed to reject");
+                alert(t("pendingRegistrations.failedReject"));
                 fetchRegistrations();
             }
         } catch (err) {
             console.error(err);
-            alert("Error rejecting");
+            alert(t("pendingRegistrations.errorRejecting"));
             fetchRegistrations();
         }
     };
 
+    const tableHeaders = [
+        t("pendingRegistrations.tableHeaders.firstName"),
+        t("pendingRegistrations.tableHeaders.lastName"),
+        t("pendingRegistrations.tableHeaders.email"),
+        t("pendingRegistrations.tableHeaders.phone"),
+        t("pendingRegistrations.tableHeaders.type"),
+        t("pendingRegistrations.tableHeaders.submitted"),
+        t("pendingRegistrations.tableHeaders.action"),
+    ];
+
     return (
         <>
             <div className="flex items-center justify-between mb-6">
-                <h1 className="text-[28px] font-semibold">Pending Registrations</h1>
+                <h1 className="text-[28px] font-semibold">{t("pendingRegistrations.title")}</h1>
             </div>
 
             <div
@@ -128,15 +140,7 @@ export default function PendingRegistrations() {
                                 borderBottom: "1px solid #e5e7eb",
                             }}
                         >
-                            {[
-                                "First name",
-                                "Last name",
-                                "Email",
-                                "Phone",
-                                "Type",
-                                "Submitted",
-                                "Action",
-                            ].map((h) => (
+                            {tableHeaders.map((h) => (
                                 <th
                                     key={h}
                                     style={{
@@ -170,7 +174,7 @@ export default function PendingRegistrations() {
                         {!loading && registrations.length === 0 && (
                             <tr>
                                 <td colSpan={7} style={emptyCell}>
-                                    No pending registrations found
+                                    {t("pendingRegistrations.noRegistrations")}
                                 </td>
                             </tr>
                         )}

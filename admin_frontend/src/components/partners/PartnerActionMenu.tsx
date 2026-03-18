@@ -7,6 +7,7 @@ import {
 
 import { MoreVertical } from "lucide-react";
 import type { Partner } from "../../types/partner";
+import { useTranslation } from "../../language/LanguageContext";
 
 interface Props {
   partner: Partner;
@@ -19,6 +20,8 @@ export default function PartnerActionMenu({
   onToggleStatus,
   onView,
 }: Props) {
+  const { t } = useTranslation();
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -29,13 +32,13 @@ export default function PartnerActionMenu({
 
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => onView(partner)}>
-          View details
+          {t("actionMenu.viewDetails")}
         </DropdownMenuItem>
 
         <DropdownMenuItem onClick={() => onToggleStatus(partner)}>
           {partner.status === "Active"
-            ? "Deactivate"
-            : "Activate"}
+            ? t("actionMenu.deactivate")
+            : t("actionMenu.activate")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

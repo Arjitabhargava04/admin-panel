@@ -1,0 +1,199 @@
+{
+  "navbar": {
+    "title": "Admin Demo",
+    "logout": "Logout"
+  },
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "practices": "Practices",
+    "partners": "Partners",
+    "pending": "Pending",
+    "tooltipDashboard": "Dashboard",
+    "tooltipPractice": "Practice",
+    "tooltipPartner": "Partner",
+    "tooltipPending": "Pending Registrations"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "noData": "No data available yet."
+  },
+  "login": {
+    "adminLogin": "Admin Login",
+    "forgotPassword": "Forgot Password",
+    "resetPassword": "Reset Password",
+    "enterCredentials": "Enter your credentials",
+    "enterEmail": "Enter your email",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Password",
+    "newPasswordPlaceholder": "New Password",
+    "confirmPasswordPlaceholder": "Confirm New Password",
+    "loginButton": "Login",
+    "forgotPasswordLink": "Forgot Password?",
+    "sendReset": "Send Reset",
+    "backToLogin": "Back to login",
+    "resetPasswordButton": "Reset Password",
+    "passwordsDoNotMatch": "Passwords do not match",
+    "loginFailed": "Login failed",
+    "passwordMinLength": "Password must be at least 6 characters",
+    "resetSuccess": "Password reset successful. Please login.",
+    "resetEmailSent": "If email exists, reset instructions were sent."
+  },
+  "partners": {
+    "title": "Partners",
+    "addPartner": "Add Partner",
+    "tableHeaders": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "location": "Location",
+      "status": "Status",
+      "action": "Action"
+    }
+  },
+  "pendingRegistrations": {
+    "title": "Pending Registrations",
+    "noRegistrations": "No pending registrations found",
+    "confirmApprove": "Are you sure you want to approve this registration? It will be added as a Practice.",
+    "confirmReject": "Are you sure you want to reject this registration? It will be permanently removed.",
+    "failedApprove": "Failed to approve",
+    "errorApproving": "Error approving",
+    "failedReject": "Failed to reject",
+    "errorRejecting": "Error rejecting",
+    "tableHeaders": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phone": "Phone",
+      "type": "Type",
+      "submitted": "Submitted",
+      "action": "Action"
+    }
+  },
+  "staff": {
+    "title": "Practices",
+    "invitePractice": "Invite a Practice",
+    "noMembers": "No members found",
+    "tableHeaders": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "speciality": "Speciality",
+      "role": "Role",
+      "location": "Location",
+      "status": "Status",
+      "action": "Action"
+    },
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actionMenu": {
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "viewDetails": "View details"
+  },
+  "pendingActionMenu": {
+    "openMenu": "Open menu",
+    "accept": "Accept",
+    "reject": "Reject"
+  },
+  "partnerForm": {
+    "personalInfo": "Personal Information",
+    "partnerName": "Partner name",
+    "email": "Email",
+    "phoneNumber": "Phone number",
+    "providerType": "Provider Type",
+    "select": "Select",
+    "lab": "Lab",
+    "addresses": "Addresses",
+    "country": "Country",
+    "state": "State",
+    "city": "City",
+    "street": "Street",
+    "houseNo": "House No",
+    "addPartner": "Add partner"
+  },
+  "partnerFormSheet": {
+    "title": "Add Partner",
+    "subtitle": "Fill the form and add a new partner"
+  },
+  "viewPartner": {
+    "title": "Partner Details",
+    "basicInfo": "Basic Information",
+    "contactInfo": "Contact Information",
+    "professionalInfo": "Professional Information",
+    "producerType": "Producer Type",
+    "status": "Status",
+    "currentStatus": "Current status",
+    "addressInfo": "Address Information",
+    "noAddress": "No address information available",
+    "partnerName": "Partner name",
+    "email": "Email",
+    "phoneNumber": "Phone number",
+    "country": "Country",
+    "state": "State",
+    "city": "City",
+    "street": "Street",
+    "houseNo": "House No"
+  },
+  "userFormSheet": {
+    "title": "Clinic",
+    "subtitle": "Fill the form and invite a new clinic"
+  },
+  "inviteMemberForm": {
+    "personalInfo": "Personal Information",
+    "firstName": "First name",
+    "middleName": "Middle name",
+    "lastName": "Last name",
+    "email": "Email",
+    "code": "Code",
+    "phoneNumber": "Phone number",
+    "professionalInfo": "Professional Information",
+    "specialization": "Specialization",
+    "providerType": "Provider Type",
+    "select": "Select",
+    "generalDentist": "General Dentist",
+    "orthodontist": "Orthodontist",
+    "endodontics": "Endodontics",
+    "periodontist": "Periodontist",
+    "dentalAnesthesiology": "Dental Anesthesiology",
+    "dentistry": "Dentistry",
+    "practice": "Practice",
+    "addresses": "Addresses",
+    "addAnotherAddress": "+ Add another address",
+    "invitePractice": "Invite Practice"
+  },
+  "viewMember": {
+    "title": "Practice Details",
+    "personalInfo": "Personal Information",
+    "firstName": "First name",
+    "middleName": "Middle name",
+    "lastName": "Last name",
+    "email": "Email",
+    "contactInfo": "Contact Information",
+    "phoneNumber": "Phone number",
+    "professionalInfo": "Professional Information",
+    "specialization": "Specialization",
+    "role": "Role",
+    "status": "Status",
+    "currentStatus": "Current status",
+    "addressInfo": "Address Information",
+    "addressType": "Address type",
+    "country": "Country",
+    "state": "State",
+    "city": "City",
+    "zipPincode": "ZIP / Pincode",
+    "street": "Street",
+    "houseNo": "House No",
+    "noAddress": "No address information available"
+  },
+  "addressFields": {
+    "addressType": "Address type",
+    "country": "Country",
+    "state": "State",
+    "city": "City",
+    "zip": "ZIP",
+    "street": "Street",
+    "houseNo": "House No",
+    "removeAddress": "Remove address"
+  }
+}

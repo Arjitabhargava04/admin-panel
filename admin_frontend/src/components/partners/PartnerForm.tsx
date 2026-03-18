@@ -12,6 +12,7 @@ import RequiredLabel from "../common/RequiredLabel";
 import { useCountries } from "../../hooks/useCountries";
 import { useStates } from "../../hooks/useStates";
 import { useCities } from "../../hooks/useCities";
+import { useTranslation } from "../../language/LanguageContext";
 
 import {
   Form,
@@ -28,6 +29,7 @@ interface Props {
 
 export default function PartnerForm({ onSuccess }: Props) {
   const countries = useCountries();
+  const { t } = useTranslation();
 
   /* ---------- COMMON CLASSES ---------- */
   const inputClass =
@@ -93,7 +95,7 @@ export default function PartnerForm({ onSuccess }: Props) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <h3 className="text-sm font-bold">Personal Information</h3>
+        <h3 className="text-sm font-bold">{t("partnerForm.personalInfo")}</h3>
 
         <div className="grid grid-cols-2 gap-4">
           {/* ---------- BASIC INFO ---------- */}
@@ -103,7 +105,7 @@ export default function PartnerForm({ onSuccess }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>
-                  <RequiredLabel>Partner name</RequiredLabel>
+                  <RequiredLabel>{t("partnerForm.partnerName")}</RequiredLabel>
                 </FormLabel>
                 <FormControl>
                   <Input {...field} className={inputClass} />
@@ -119,7 +121,7 @@ export default function PartnerForm({ onSuccess }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>
-                  <RequiredLabel>Email</RequiredLabel>
+                  <RequiredLabel>{t("partnerForm.email")}</RequiredLabel>
                 </FormLabel>
                 <FormControl>
                   <Input {...field} className={inputClass} />
@@ -135,7 +137,7 @@ export default function PartnerForm({ onSuccess }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>
-                  <RequiredLabel>Phone number</RequiredLabel>
+                  <RequiredLabel>{t("partnerForm.phoneNumber")}</RequiredLabel>
                 </FormLabel>
                 <FormControl>
                   <Input {...field} className={inputClass} />
@@ -151,11 +153,11 @@ export default function PartnerForm({ onSuccess }: Props) {
             name="practitionerType"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Provider Type</FormLabel>
+                <FormLabel>{t("partnerForm.providerType")}</FormLabel>
                 <FormControl>
                   <select {...field} className={selectClass}>
-                    <option value="">Select</option>
-                    <option value="Lab">Lab</option>
+                    <option value="">{t("partnerForm.select")}</option>
+                    <option value="Lab">{t("partnerForm.lab")}</option>
                   </select>
                 </FormControl>
               </FormItem>
@@ -164,7 +166,7 @@ export default function PartnerForm({ onSuccess }: Props) {
         </div>
 
         {/* ---------- LOCATION ---------- */}
-        <h3 className="text-sm font-bold">Addresses</h3>
+        <h3 className="text-sm font-bold">{t("partnerForm.addresses")}</h3>
 
         <div className="grid grid-cols-2 gap-4">
           <Controller
@@ -173,10 +175,10 @@ export default function PartnerForm({ onSuccess }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>
-                  <RequiredLabel>Country</RequiredLabel>
+                  <RequiredLabel>{t("partnerForm.country")}</RequiredLabel>
                 </FormLabel>
                 <SearchSelect
-                  placeholder="Country"
+                  placeholder={t("partnerForm.country")}
                   value={field.value}
                   onChange={(val) => {
                     field.onChange(val);
@@ -203,10 +205,10 @@ export default function PartnerForm({ onSuccess }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>
-                  <RequiredLabel>State</RequiredLabel>
+                  <RequiredLabel>{t("partnerForm.state")}</RequiredLabel>
                 </FormLabel>
                 <SearchSelect
-                  placeholder="State"
+                  placeholder={t("partnerForm.state")}
                   value={field.value}
                   onChange={(val) => {
                     field.onChange(val);
@@ -231,10 +233,10 @@ export default function PartnerForm({ onSuccess }: Props) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>
-                  <RequiredLabel>City</RequiredLabel>
+                  <RequiredLabel>{t("partnerForm.city")}</RequiredLabel>
                 </FormLabel>
                 <SearchSelect
-                  placeholder="City"
+                  placeholder={t("partnerForm.city")}
                   value={field.value}
                   onChange={field.onChange}
                   options={cities.map((c) => ({
@@ -253,7 +255,7 @@ export default function PartnerForm({ onSuccess }: Props) {
             name="street"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Street</FormLabel>
+                <FormLabel>{t("partnerForm.street")}</FormLabel>
                 <FormControl>
                   <Input {...field} className={inputClass} />
                 </FormControl>
@@ -265,7 +267,7 @@ export default function PartnerForm({ onSuccess }: Props) {
             name="house_no"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>House No</FormLabel>
+                <FormLabel>{t("partnerForm.houseNo")}</FormLabel>
                 <FormControl>
                   <Input {...field} className={inputClass} />
                 </FormControl>
@@ -278,10 +280,9 @@ export default function PartnerForm({ onSuccess }: Props) {
         <div className="flex justify-end">
           <Button
             type="submit"
-            // style={{ background: "var(--brand-button)" }}
             className="hover:bg-brand-button/80 transition-opacity duration-200 bg-brand-button"
           >
-            Add partner
+            {t("partnerForm.addPartner")}
           </Button>
         </div>
       </form>

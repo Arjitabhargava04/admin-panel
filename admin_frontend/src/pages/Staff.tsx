@@ -5,6 +5,7 @@ import ActionMenu from "../components/common/ActionMenu";
 import type { Member, MemberStatus } from "../types/member";
 import DefaultSkeleton from "../components/common/DefaultSkeleton";
 import { maskEmail } from "../components/common/Maskemail";
+import { useTranslation } from "../language/LanguageContext";
 
 /* ---------- TYPES ---------- */
 
@@ -14,6 +15,7 @@ export default function Team() {
   const [loading, setLoading] = useState<boolean>(true);
   const [viewOpen, setViewOpen] = useState(false);
   const [selectedMember, setSelectedMember] = useState<Member | null>(null);
+  const { t } = useTranslation();
 
   /* ---------- FETCH MEMBERS ---------- */
   const fetchMembers = async (): Promise<void> => {
@@ -48,17 +50,27 @@ export default function Team() {
     );
   };
 
+  const tableHeaders = [
+    t("staff.tableHeaders.firstName"),
+    t("staff.tableHeaders.lastName"),
+    t("staff.tableHeaders.email"),
+    t("staff.tableHeaders.speciality"),
+    t("staff.tableHeaders.role"),
+    t("staff.tableHeaders.location"),
+    t("staff.tableHeaders.status"),
+    t("staff.tableHeaders.action"),
+  ];
+
   return (
     <>
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-[28px] font-semibold">Practices</h1>
+        <h1 className="text-[28px] font-semibold">{t("staff.title")}</h1>
 
         <button
           onClick={() => setOpenSheet(true)}
           style={{
             height: "36px",
-            // backgroundColor: "var(--brand-button)",
             color: "white",
             border: "none",
             borderRadius: "6px",
@@ -69,23 +81,23 @@ export default function Team() {
           }}
           className="hover:opacity-70 transition-opacity duration-200 bg-brand-button"
         >
-          Invite a Practice
+          {t("staff.invitePractice")}
         </button>
       </div>
 
       {/* ---------- SHEET ---------- */}
-       {loading ? (
+      {loading ? (
         <div className="space-y-4">
           {Array.from({ length: 10 }).map((_, index) => (
             <DefaultSkeleton key={index} />
           ))}
         </div>
       ) : (
-      <UserFormSheet
-        open={openSheet}
-        onOpenChange={setOpenSheet}
-        onSuccess={fetchMembers}
-      />)}
+        <UserFormSheet
+          open={openSheet}
+          onOpenChange={setOpenSheet}
+          onSuccess={fetchMembers}
+        />)}
       <ViewMemberSheet
         open={viewOpen}
         onOpenChange={setViewOpen}
@@ -119,16 +131,7 @@ export default function Team() {
                 borderBottom: "1px solid #e5e7eb",
               }}
             >
-              {[
-                "First name",
-                "Last name",
-                "Email",
-                "Speciality",
-                "Role",
-                "Location",
-                "Status",
-                "Action",
-              ].map((h) => (
+              {tableHeaders.map((h) => (
                 <th
                   key={h}
                   style={{
@@ -162,7 +165,7 @@ export default function Team() {
             {!loading && members.length === 0 && (
               <tr>
                 <td colSpan={8} style={emptyCell}>
-                  No members found
+                  {t("staff.noMembers")}
                 </td>
               </tr>
             )}
@@ -205,7 +208,7 @@ export default function Team() {
                         color: status === "Active" ? "#166534" : "#991b1b",
                       }}
                     >
-                      {status === "Active" ? "Active" : "Inactive"}
+                      {status === "Active" ? t("staff.active") : t("staff.inactive")}
                     </span>
                   </td>
                   <td style={cell}>

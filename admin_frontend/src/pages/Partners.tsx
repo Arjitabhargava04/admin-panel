@@ -6,6 +6,7 @@ import PartnerActionMenu from "../components/partners/PartnerActionMenu";
 import DefaultSkeleton from "../components/common/DefaultSkeleton";
 import { maskEmail } from "../components/common/Maskemail";
 import { maskPhone } from "../components/common/Maskphone";
+import { useTranslation } from "../language/LanguageContext";
 
 export default function Partners() {
   const [openSheet, setOpenSheet] = useState(false);
@@ -13,6 +14,7 @@ export default function Partners() {
   const [selectedPartner, setSelectedPartner] = useState<Partner | null>(null);
   const [partners, setPartners] = useState<Partner[]>([]);
   const [loading, setLoading] = useState(true);
+  const { t } = useTranslation();
 
   const fetchPartners = async () => {
     try {
@@ -45,31 +47,39 @@ export default function Partners() {
     );
   };
 
+  const tableHeaders = [
+    t("partners.tableHeaders.name"),
+    t("partners.tableHeaders.email"),
+    t("partners.tableHeaders.phone"),
+    t("partners.tableHeaders.location"),
+    t("partners.tableHeaders.status"),
+    t("partners.tableHeaders.action"),
+  ];
+
   return (
     <>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-[28px] font-semibold">Partners</h1>
+        <h1 className="text-[28px] font-semibold">{t("partners.title")}</h1>
 
         <button
           onClick={() => setOpenSheet(true)}
           className="h-9 rounded-md  px-4 text-sm font-medium text-white hover:opacity-70 transition-opacity duration-200 bg-brand-button"
-          // style={{ backgroundColor: "var(--brand-button)" }}
         >
-          Add Partner
+          {t("partners.addPartner")}
         </button>
       </div>
-  {loading ? (
+      {loading ? (
         <div className="space-y-4">
           {Array.from({ length: 10 }).map((_, index) => (
             <DefaultSkeleton key={index} />
           ))}
         </div>
       ) : (
-      <PartnerFormSheet
-        open={openSheet}
-        onOpenChange={setOpenSheet}
-        onSuccess={fetchPartners}
-      />)}
+        <PartnerFormSheet
+          open={openSheet}
+          onOpenChange={setOpenSheet}
+          onSuccess={fetchPartners}
+        />)}
       <ViewPartnerSheet
         open={viewOpen}
         onOpenChange={setViewOpen}
@@ -89,7 +99,7 @@ export default function Partners() {
         <table className="w-full text-sm">
           <thead style={{ background: "var(--table-header)" }}>
             <tr>
-              {["Name", "Email", "Phone", "Location", "Status", "Action"].map(
+              {tableHeaders.map(
                 (h) => (
                   <th
                     key={h}
@@ -136,8 +146,8 @@ export default function Partners() {
                     <td className="px-4 py-3">
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-medium ${p.status === "Active"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-red-100 text-red-700"
+                          ? "bg-green-100 text-green-700"
+                          : "bg-red-100 text-red-700"
                           }`}
                       >
                         {p.status}

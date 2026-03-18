@@ -17,6 +17,7 @@ import SearchSelect from "../common/SearchSelect";
 
 import { useCountries } from "../../hooks/useCountries";
 import { useCountryCodes } from "../../hooks/useCountryCodes";
+import { useTranslation } from "../../language/LanguageContext";
 
 import {
   inviteMemberSchema,
@@ -33,6 +34,8 @@ export default function InviteMemberForm({
 
   const selectClass =
     "h-9 w-full rounded-md border px-3 text-sm shadow-none focus:outline-none focus:ring-0";
+
+  const { t } = useTranslation();
 
   const form = useForm<InviteMemberFormValues>({
     resolver: zodResolver(inviteMemberSchema),
@@ -103,7 +106,7 @@ export default function InviteMemberForm({
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         {/* ---------- PERSONAL INFO ---------- */}
-        <h3 className="text-sm font-bold">Personal Information</h3>
+        <h3 className="text-sm font-bold">{t("inviteMemberForm.personalInfo")}</h3>
 
         <div className="grid grid-cols-3 gap-4">
           <FormField
@@ -112,7 +115,7 @@ export default function InviteMemberForm({
             render={({ field }) => (
               <FormItem>
                 <FormLabel>
-                  <RequiredLabel>First name</RequiredLabel>
+                  <RequiredLabel>{t("inviteMemberForm.firstName")}</RequiredLabel>
                 </FormLabel>
                 <FormControl>
                   <Input {...field} className={inputClass} />
@@ -127,7 +130,7 @@ export default function InviteMemberForm({
             name="middleName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Middle name</FormLabel>
+                <FormLabel>{t("inviteMemberForm.middleName")}</FormLabel>
                 <FormControl>
                   <Input {...field} className={inputClass} />
                 </FormControl>
@@ -141,7 +144,7 @@ export default function InviteMemberForm({
             render={({ field }) => (
               <FormItem>
                 <FormLabel>
-                  <RequiredLabel>Last name</RequiredLabel>
+                  <RequiredLabel>{t("inviteMemberForm.lastName")}</RequiredLabel>
                 </FormLabel>
                 <FormControl>
                   <Input {...field} className={inputClass} />
@@ -159,7 +162,7 @@ export default function InviteMemberForm({
             render={({ field }) => (
               <FormItem>
                 <FormLabel>
-                  <RequiredLabel>Email</RequiredLabel>
+                  <RequiredLabel>{t("inviteMemberForm.email")}</RequiredLabel>
                 </FormLabel>
                 <FormControl>
                   <Input {...field} className={inputClass} />
@@ -177,7 +180,7 @@ export default function InviteMemberForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      <RequiredLabel>Code</RequiredLabel>
+                      <RequiredLabel>{t("inviteMemberForm.code")}</RequiredLabel>
                     </FormLabel>
                     <FormControl>
                       <SearchSelect
@@ -200,7 +203,7 @@ export default function InviteMemberForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      <RequiredLabel>Phone number</RequiredLabel>
+                      <RequiredLabel>{t("inviteMemberForm.phoneNumber")}</RequiredLabel>
                     </FormLabel>
                     <FormControl>
                       <Input {...field} className={inputClass} maxLength={14} />
@@ -214,7 +217,7 @@ export default function InviteMemberForm({
         </div>
 
         {/* ---------- PROFESSIONAL INFO ---------- */}
-        <h3 className="text-sm font-bold">Professional Information</h3>
+        <h3 className="text-sm font-bold">{t("inviteMemberForm.professionalInfo")}</h3>
 
         <div className="grid grid-cols-2 gap-4">
           <FormField
@@ -222,16 +225,16 @@ export default function InviteMemberForm({
             name="specialization"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Specialization</FormLabel>
+                <FormLabel>{t("inviteMemberForm.specialization")}</FormLabel>
                 <FormControl>
                   <select {...field} className={selectClass}>
-                    <option value="">Select</option>
-                    <option>General Dentist</option>
-                    <option>Orthodontist</option>
-                    <option>Endodontics</option>
-                    <option>Periodontist</option>
-                    <option>Dental Anesthesiology</option>
-                    <option>Dentistry</option>
+                    <option value="">{t("inviteMemberForm.select")}</option>
+                    <option>{t("inviteMemberForm.generalDentist")}</option>
+                    <option>{t("inviteMemberForm.orthodontist")}</option>
+                    <option>{t("inviteMemberForm.endodontics")}</option>
+                    <option>{t("inviteMemberForm.periodontist")}</option>
+                    <option>{t("inviteMemberForm.dentalAnesthesiology")}</option>
+                    <option>{t("inviteMemberForm.dentistry")}</option>
                   </select>
                 </FormControl>
               </FormItem>
@@ -243,11 +246,11 @@ export default function InviteMemberForm({
             name="practitionerType"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Provider Type</FormLabel>
+                <FormLabel>{t("inviteMemberForm.providerType")}</FormLabel>
                 <FormControl>
                   <select {...field} className={selectClass}>
-                    <option value="">Select</option>
-                    <option>Practice</option>
+                    <option value="">{t("inviteMemberForm.select")}</option>
+                    <option>{t("inviteMemberForm.practice")}</option>
                   </select>
                 </FormControl>
               </FormItem>
@@ -256,7 +259,7 @@ export default function InviteMemberForm({
         </div>
 
         {/* ---------- ADDRESSES (FLAT LIKE PARTNER FORM) ---------- */}
-        <h3 className="text-sm font-bold">Addresses</h3>
+        <h3 className="text-sm font-bold">{t("inviteMemberForm.addresses")}</h3>
 
         {fields.map((item, index) => (
           <AddressFields
@@ -284,17 +287,16 @@ export default function InviteMemberForm({
             })
           }
         >
-          + Add another address
+          {t("inviteMemberForm.addAnotherAddress")}
         </Button>
 
         {/* ---------- ACTION ---------- */}
         <div className="flex justify-end">
           <Button
             type="submit"
-            // style={{ background: "var(--brand-button)" }}
             className="hover:bg-brand-button/80 transition-opacity duration-200 bg-brand-button"
           >
-            Invite Practice
+            {t("inviteMemberForm.invitePractice")}
           </Button>
         </div>
       </form>

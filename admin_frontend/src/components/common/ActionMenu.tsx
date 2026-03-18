@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Member } from "../../types/member";
+import { useTranslation } from "../../language/LanguageContext";
+
 interface ActionMenuProps {
   member: Member;
   status: "Active" | "Inactive";
@@ -15,6 +17,7 @@ export default function ActionMenu({
 }: ActionMenuProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation();
 
   // close on outside click
   useEffect(() => {
@@ -63,7 +66,7 @@ export default function ActionMenu({
             }}
             style={menuItem}
           >
-            {status === "Active" ? "Deactivate" : "Activate"}
+            {status === "Active" ? t("actionMenu.deactivate") : t("actionMenu.activate")}
           </div>
 
           <div
@@ -73,7 +76,7 @@ export default function ActionMenu({
             }}
             style={menuItem}
           >
-            View details
+            {t("actionMenu.viewDetails")}
           </div>
         </div>
       )}
@@ -87,5 +90,3 @@ const menuItem: React.CSSProperties = {
   cursor: "pointer",
   borderBottom: "1px solid #f1f5f9",
 };
-
-

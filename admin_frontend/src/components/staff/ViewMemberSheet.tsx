@@ -10,6 +10,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { maskEmail } from "../common/Maskemail";
 import { maskPhone } from "../common/Maskphone";
+import { useTranslation } from "../../language/LanguageContext";
 
 /* ---------- TYPES ---------- */
 interface ViewMemberSheetProps {
@@ -35,6 +36,8 @@ export default function ViewMemberSheet({
   onOpenChange,
   member,
 }: ViewMemberSheetProps) {
+  const { t } = useTranslation();
+
   if (!member) return null;
 
   return (
@@ -54,7 +57,7 @@ export default function ViewMemberSheet({
       >
         {/* HEADER */}
         <div className="border-b px-6 py-4 bg-brand-header">
-          <h2 className="text-lg font-semibold">Practice Details</h2>
+          <h2 className="text-lg font-semibold">{t("viewMember.title")}</h2>
         </div>
 
         <div className="h-[calc(100vh-80px)] overflow-y-auto px-6 py-6 space-y-6">
@@ -62,14 +65,14 @@ export default function ViewMemberSheet({
           <Card className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
             <CardHeader className="flex flex-row items-center gap-2 px-0">
               <User className="w-4 h-4 text-brand-500" />
-              <CardTitle className="text-sm">Personal Information</CardTitle>
+              <CardTitle className="text-sm">{t("viewMember.personalInfo")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-3 gap-6">
-                <Field label="First name" value={member.firstName} />
-                <Field label="Middle name" value={member.middleName} />
-                <Field label="Last name" value={member.lastName} />
-                <Field label="Email" value={maskEmail(member.email)} />
+                <Field label={t("viewMember.firstName")} value={member.firstName} />
+                <Field label={t("viewMember.middleName")} value={member.middleName} />
+                <Field label={t("viewMember.lastName")} value={member.lastName} />
+                <Field label={t("viewMember.email")} value={maskEmail(member.email)} />
               </div>
             </CardContent>
           </Card>
@@ -78,10 +81,10 @@ export default function ViewMemberSheet({
           <Card className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
             <CardHeader className="flex flex-row items-center gap-2 px-0">
               <Phone className="w-4 h-4 text-brand-500" />
-              <CardTitle className="text-sm">Contact Information</CardTitle>
+              <CardTitle className="text-sm">{t("viewMember.contactInfo")}</CardTitle>
             </CardHeader>
             <CardContent>
-              <Field label="Phone number" value={maskPhone(member.phoneNumber)} />
+              <Field label={t("viewMember.phoneNumber")} value={maskPhone(member.phoneNumber)} />
             </CardContent>
           </Card>
 
@@ -89,16 +92,16 @@ export default function ViewMemberSheet({
           <Card className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
             <CardHeader className="flex flex-row items-center gap-2 px-0">
               <Briefcase className="w-4 h-4 text-brand-500" />
-              <CardTitle className="text-sm">Professional Information</CardTitle>
+              <CardTitle className="text-sm">{t("viewMember.professionalInfo")}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-6">
                 <Field
-                  label="Specialization"
+                  label={t("viewMember.specialization")}
                   value={member.professionalInfo?.specialization}
                 />
                 <Field
-                  label="Role"
+                  label={t("viewMember.role")}
                   value={member.professionalInfo?.practitionerType}
                 />
               </div>
@@ -109,10 +112,10 @@ export default function ViewMemberSheet({
           <Card className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
             <CardHeader className="flex flex-row items-center gap-2 px-0">
               <ShieldCheck className="w-4 h-4 text-brand-500" />
-              <CardTitle className="text-sm">Status</CardTitle>
+              <CardTitle className="text-sm">{t("viewMember.status")}</CardTitle>
             </CardHeader>
             <CardContent>
-              <Field label="Current status" value={member.status} />
+              <Field label={t("viewMember.currentStatus")} value={member.status} />
             </CardContent>
           </Card>
 
@@ -120,7 +123,7 @@ export default function ViewMemberSheet({
           <Card className="bg-gradient-to-br from-brand-50 to-white rounded-xl p-6 border border-brand-100 shadow-sm">
             <CardHeader className="flex flex-row items-center gap-2 px-0">
               <MapPin className="w-4 h-4 text-brand-500" />
-              <CardTitle className="text-sm">Address Information</CardTitle>
+              <CardTitle className="text-sm">{t("viewMember.addressInfo")}</CardTitle>
             </CardHeader>
             <CardContent>
               {member.addresses && member.addresses.length > 0 ? (
@@ -128,29 +131,29 @@ export default function ViewMemberSheet({
                   {member.addresses.map((address, index) => (
                     <div key={index} className="details-address-box">
                       <div className="grid grid-cols-2 gap-6">
-                        <Field label="Address type" value={address.addressType} />
-                        <Field label="Country" value={address.country} />
+                        <Field label={t("viewMember.addressType")} value={address.addressType} />
+                        <Field label={t("viewMember.country")} value={address.country} />
                       </div>
 
                       <div className="grid grid-cols-3 gap-6">
-                        <Field label="State" value={address.state} />
-                        <Field label="City" value={address.city} />
+                        <Field label={t("viewMember.state")} value={address.state} />
+                        <Field label={t("viewMember.city")} value={address.city} />
                         <Field
-                          label="ZIP / Pincode"
+                          label={t("viewMember.zipPincode")}
                           value={address.zip || address.zipCode}
                         />
                       </div>
 
                       <div className="grid grid-cols-3 gap-6">
-                        <Field label="Street" value={address.street} />
-                        <Field label="House No" value={address.houseNo} />
+                        <Field label={t("viewMember.street")} value={address.street} />
+                        <Field label={t("viewMember.houseNo")} value={address.houseNo} />
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
                 <span className="text-sm text-destructive">
-                  No address information available
+                  {t("viewMember.noAddress")}
                 </span>
               )}
             </CardContent>

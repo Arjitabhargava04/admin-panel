@@ -10,6 +10,7 @@ import {
 import { Home, Stethoscope, Handshake } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { cn } from "../lib/utils";
+import { useTranslation } from "../language/LanguageContext";
 
 /* ===== HAMBURGER ===== */
 function HamburgerTrigger() {
@@ -29,6 +30,8 @@ function HamburgerTrigger() {
 }
 
 export default function AppSidebar() {
+  const { t } = useTranslation();
+
   return (
     <Sidebar
       collapsible="icon"
@@ -48,7 +51,7 @@ export default function AppSidebar() {
             <NavLink to="/dashboard" end>
               {({ isActive }) => (
                 <SidebarMenuButton
-                  tooltip="Dashboard"
+                  tooltip={t("sidebar.tooltipDashboard")}
                   className={cn(
                     isActive
                       ? "bg-black text-white hover:bg-black"
@@ -61,7 +64,7 @@ export default function AppSidebar() {
                       isActive ? "text-white" : "text-gray-700",
                     )}
                   />
-                  <span>Dashboard</span>
+                  <span>{t("sidebar.dashboard")}</span>
                 </SidebarMenuButton>
               )}
             </NavLink>
@@ -72,7 +75,7 @@ export default function AppSidebar() {
             <NavLink to="/practices">
               {({ isActive }) => (
                 <SidebarMenuButton
-                  tooltip="Practice"
+                  tooltip={t("sidebar.tooltipPractice")}
                   className={
                     isActive
                       ? "bg-black text-white hover:bg-black"
@@ -83,7 +86,7 @@ export default function AppSidebar() {
                     className={`h-4 w-4 ${isActive ? "text-white" : "text-gray-700"
                       }`}
                   />
-                  <span>Practices</span>
+                  <span>{t("sidebar.practices")}</span>
                 </SidebarMenuButton>
               )}
             </NavLink>
@@ -94,7 +97,7 @@ export default function AppSidebar() {
             <NavLink to="/partners">
               {({ isActive }) => (
                 <SidebarMenuButton
-                  tooltip="Partner"
+                  tooltip={t("sidebar.tooltipPartner")}
                   className={
                     isActive
                       ? "bg-black text-white hover:bg-black"
@@ -105,7 +108,7 @@ export default function AppSidebar() {
                     className={`h-4 w-4 ${isActive ? "text-white" : "text-gray-700"
                       }`}
                   />
-                  <span>Partners</span>
+                  <span>{t("sidebar.partners")}</span>
                 </SidebarMenuButton>
               )}
             </NavLink>
@@ -116,18 +119,18 @@ export default function AppSidebar() {
             <NavLink to="/pending-registrations">
               {({ isActive }) => (
                 <SidebarMenuButton
-                  tooltip="Pending Registrations"
+                  tooltip={t("sidebar.tooltipPending")}
                   className={
                     isActive
                       ? "bg-black text-white hover:bg-black"
                       : "hover:bg-gray-100 dark:hover:bg-gray-800"
                   }
                 >
-                  <Stethoscope // Reusing icon or should import another? Stethoscope is fine or Clipboardcheck
+                  <Stethoscope
                     className={`h-4 w-4 ${isActive ? "text-white" : "text-gray-700"
                       }`}
                   />
-                  <span>Pending</span>
+                  <span>{t("sidebar.pending")}</span>
                 </SidebarMenuButton>
               )}
             </NavLink>

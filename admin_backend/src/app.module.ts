@@ -39,9 +39,7 @@ import { PendingRegistration } from "./entities/pending-registration.entity";
         logging: true,
 
         // ✅ REQUIRED FOR AWS RDS
-        ssl: {
-          rejectUnauthorized: false,
-        },
+        
 
         extra: {
           max: 10,

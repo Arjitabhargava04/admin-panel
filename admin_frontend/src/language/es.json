@@ -1,0 +1,199 @@
+{
+    "navbar": {
+        "title": "Admin Demo",
+        "logout": "Cerrar sesión"
+    },
+    "sidebar": {
+        "dashboard": "Panel",
+        "practices": "Clínicas",
+        "partners": "Socios",
+        "pending": "Pendientes",
+        "tooltipDashboard": "Panel",
+        "tooltipPractice": "Clínica",
+        "tooltipPartner": "Socio",
+        "tooltipPending": "Registros pendientes"
+    },
+    "dashboard": {
+        "title": "Panel",
+        "noData": "Aún no hay datos disponibles."
+    },
+    "login": {
+        "adminLogin": "Inicio de sesión de administrador",
+        "forgotPassword": "Olvidé mi contraseña",
+        "resetPassword": "Restablecer contraseña",
+        "enterCredentials": "Ingrese sus credenciales",
+        "enterEmail": "Ingrese su correo electrónico",
+        "emailPlaceholder": "Correo electrónico",
+        "passwordPlaceholder": "Contraseña",
+        "newPasswordPlaceholder": "Nueva contraseña",
+        "confirmPasswordPlaceholder": "Confirmar nueva contraseña",
+        "loginButton": "Iniciar sesión",
+        "forgotPasswordLink": "¿Olvidó su contraseña?",
+        "sendReset": "Enviar restablecimiento",
+        "backToLogin": "Volver al inicio de sesión",
+        "resetPasswordButton": "Restablecer contraseña",
+        "passwordsDoNotMatch": "Las contraseñas no coinciden",
+        "loginFailed": "Error de inicio de sesión",
+        "passwordMinLength": "La contraseña debe tener al menos 6 caracteres",
+        "resetSuccess": "Contraseña restablecida exitosamente. Por favor inicie sesión.",
+        "resetEmailSent": "Si el correo existe, se enviaron instrucciones de restablecimiento."
+    },
+    "partners": {
+        "title": "Socios",
+        "addPartner": "Agregar socio",
+        "tableHeaders": {
+            "name": "Nombre",
+            "email": "Correo",
+            "phone": "Teléfono",
+            "location": "Ubicación",
+            "status": "Estado",
+            "action": "Acción"
+        }
+    },
+    "pendingRegistrations": {
+        "title": "Registros pendientes",
+        "noRegistrations": "No se encontraron registros pendientes",
+        "confirmApprove": "¿Está seguro de que desea aprobar este registro? Se agregará como clínica.",
+        "confirmReject": "¿Está seguro de que desea rechazar este registro? Se eliminará permanentemente.",
+        "failedApprove": "Error al aprobar",
+        "errorApproving": "Error al aprobar",
+        "failedReject": "Error al rechazar",
+        "errorRejecting": "Error al rechazar",
+        "tableHeaders": {
+            "firstName": "Nombre",
+            "lastName": "Apellido",
+            "email": "Correo",
+            "phone": "Teléfono",
+            "type": "Tipo",
+            "submitted": "Enviado",
+            "action": "Acción"
+        }
+    },
+    "staff": {
+        "title": "Clínicas",
+        "invitePractice": "Invitar una clínica",
+        "noMembers": "No se encontraron miembros",
+        "tableHeaders": {
+            "firstName": "Nombre",
+            "lastName": "Apellido",
+            "email": "Correo",
+            "speciality": "Especialidad",
+            "role": "Rol",
+            "location": "Ubicación",
+            "status": "Estado",
+            "action": "Acción"
+        },
+        "active": "Activo",
+        "inactive": "Inactivo"
+    },
+    "actionMenu": {
+        "deactivate": "Desactivar",
+        "activate": "Activar",
+        "viewDetails": "Ver detalles"
+    },
+    "pendingActionMenu": {
+        "openMenu": "Abrir menú",
+        "accept": "Aceptar",
+        "reject": "Rechazar"
+    },
+    "partnerForm": {
+        "personalInfo": "Información personal",
+        "partnerName": "Nombre del socio",
+        "email": "Correo electrónico",
+        "phoneNumber": "Número de teléfono",
+        "providerType": "Tipo de proveedor",
+        "select": "Seleccionar",
+        "lab": "Laboratorio",
+        "addresses": "Direcciones",
+        "country": "País",
+        "state": "Estado",
+        "city": "Ciudad",
+        "street": "Calle",
+        "houseNo": "Número de casa",
+        "addPartner": "Agregar socio"
+    },
+    "partnerFormSheet": {
+        "title": "Agregar socio",
+        "subtitle": "Complete el formulario y agregue un nuevo socio"
+    },
+    "viewPartner": {
+        "title": "Detalles del socio",
+        "basicInfo": "Información básica",
+        "contactInfo": "Información de contacto",
+        "professionalInfo": "Información profesional",
+        "producerType": "Tipo de productor",
+        "status": "Estado",
+        "currentStatus": "Estado actual",
+        "addressInfo": "Información de dirección",
+        "noAddress": "No hay información de dirección disponible",
+        "partnerName": "Nombre del socio",
+        "email": "Correo electrónico",
+        "phoneNumber": "Número de teléfono",
+        "country": "País",
+        "state": "Estado",
+        "city": "Ciudad",
+        "street": "Calle",
+        "houseNo": "Número de casa"
+    },
+    "userFormSheet": {
+        "title": "Clínica",
+        "subtitle": "Complete el formulario e invite a una nueva clínica"
+    },
+    "inviteMemberForm": {
+        "personalInfo": "Información personal",
+        "firstName": "Nombre",
+        "middleName": "Segundo nombre",
+        "lastName": "Apellido",
+        "email": "Correo electrónico",
+        "code": "Código",
+        "phoneNumber": "Número de teléfono",
+        "professionalInfo": "Información profesional",
+        "specialization": "Especialización",
+        "providerType": "Tipo de proveedor",
+        "select": "Seleccionar",
+        "generalDentist": "Dentista general",
+        "orthodontist": "Ortodoncista",
+        "endodontics": "Endodoncia",
+        "periodontist": "Periodoncista",
+        "dentalAnesthesiology": "Anestesiología dental",
+        "dentistry": "Odontología",
+        "practice": "Clínica",
+        "addresses": "Direcciones",
+        "addAnotherAddress": "+ Agregar otra dirección",
+        "invitePractice": "Invitar clínica"
+    },
+    "viewMember": {
+        "title": "Detalles de la clínica",
+        "personalInfo": "Información personal",
+        "firstName": "Nombre",
+        "middleName": "Segundo nombre",
+        "lastName": "Apellido",
+        "email": "Correo electrónico",
+        "contactInfo": "Información de contacto",
+        "phoneNumber": "Número de teléfono",
+        "professionalInfo": "Información profesional",
+        "specialization": "Especialización",
+        "role": "Rol",
+        "status": "Estado",
+        "currentStatus": "Estado actual",
+        "addressInfo": "Información de dirección",
+        "addressType": "Tipo de dirección",
+        "country": "País",
+        "state": "Estado",
+        "city": "Ciudad",
+        "zipPincode": "Código postal",
+        "street": "Calle",
+        "houseNo": "Número de casa",
+        "noAddress": "No hay información de dirección disponible"
+    },
+    "addressFields": {
+        "addressType": "Tipo de dirección",
+        "country": "País",
+        "state": "Estado",
+        "city": "Ciudad",
+        "zip": "Código postal",
+        "street": "Calle",
+        "houseNo": "Número de casa",
+        "removeAddress": "Eliminar dirección"
+    }
+}

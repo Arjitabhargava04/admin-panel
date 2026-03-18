@@ -1,6 +1,7 @@
 import { Sheet, SheetContent } from "../ui/sheet";
 
 import InviteMemberForm from "./InviteMemberForm";
+import { useTranslation } from "../../language/LanguageContext";
 
 interface UserFormSheetProps {
   open: boolean;
@@ -13,6 +14,8 @@ export default function UserFormSheet({
   onOpenChange,
   onSuccess,
 }: UserFormSheetProps) {
+  const { t } = useTranslation();
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
@@ -31,11 +34,11 @@ export default function UserFormSheet({
         {/* FIXED HEADER */}
         <div
           className="border-b px-6 py-4 bg-brand-header"
-        
+
         >
-          <h2 className="text-lg font-semibold">Invite Practice</h2>
+          <h2 className="text-lg font-semibold">{t("userFormSheet.title")}</h2>
           <p className="text-sm text-muted-foreground">
-            Fill the form and invite a new practice
+            {t("userFormSheet.subtitle")}
           </p>
         </div>
 
